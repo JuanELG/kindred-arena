@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d267139bfd6f9b48bd2f8b835368ffd, type: 3}
+  m_Name: tempest_king
+  m_EditorClassIdentifier: Kindred.Data::Kindred.Data.CreatureDefinition
+  id: tempest_king
+  displayName: Tempest King
+  element: 3
+  rarity: 3
+  baseStats:
+    Hp: 125
+    Attack: 28
+    Speed: 19
