@@ -6,6 +6,7 @@ using NUnit.Framework;
 
 namespace Kindred.Tests.EditMode
 {
+    /// <summary>Guards the "no static singletons" rule: composition happens in <c>Bootstrap</c>.</summary>
     public sealed class StaticSingletonTests
     {
         [Test]

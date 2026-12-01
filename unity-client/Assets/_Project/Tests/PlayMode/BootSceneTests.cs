@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Kindred.Tests.PlayMode
 {
+    /// <summary>Checks that the Boot scene, the entry point of the game, holds exactly one <c>Bootstrap</c>.</summary>
     public sealed class BootSceneTests
     {
         [UnityTest]
