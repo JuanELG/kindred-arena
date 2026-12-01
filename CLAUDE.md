@@ -19,6 +19,8 @@ Read first: `docs/architecture.md` (ADRs), `docs/backlog.md` (stories K-01..K-16
 - No static singletons. Compose dependencies in a `Bootstrap` (Unity) or DI (server).
 - Unity features depend on `IGameApi`, never on `UnityWebRequest` directly. Calls are `async` and take a `CancellationToken`.
 - Prefer ScriptableObjects for data, composition over inheritance, guard clauses.
+- Unity code: keep it simple and avoid over-engineering. Use common game patterns (composition root, ScriptableObject data, events, state machines, object pooling) and SOLID. Use the official Unity API (UnityEvent, Addressables, Input System, Test Framework, `Awaitable`) before writing our own. Short English comments only where they explain what a class does or why a method exists.
+- Keep README and `docs/` up to date in the same PR as the change.
 - Every acceptance criterion in `docs/backlog.md` becomes a test (Arrange-Act-Assert). Unity: EditMode and PlayMode. Server: xUnit.
 - Never commit secrets. `.env` is local only (`.env.example` is the template).
 - Binary art and audio go through Git LFS (see `.gitattributes`).

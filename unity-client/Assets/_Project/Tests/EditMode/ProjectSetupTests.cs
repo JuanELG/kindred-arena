@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Kindred.Tests.EditMode
 {
+    /// <summary>Checks the K-01 structure: one assembly definition per folder and the mobile build target.</summary>
     public sealed class ProjectSetupTests
     {
         [TestCase("Core")]

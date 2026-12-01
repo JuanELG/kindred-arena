@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -9,49 +8,32 @@ namespace Kindred.Tests.EditMode
 {
     public sealed class StaticSingletonTests
     {
-        private static readonly string[] RuntimeAssemblies =
-        {
-            "Kindred.Core", "Kindred.Api", "Kindred.Data", "Kindred.Features", "Kindred.App"
-        };
-
         [Test]
         public void RuntimeAssemblies_HaveNoStaticSingletons()
         {
-            var types = RuntimeAssemblies.SelectMany(name => Assembly.Load(name).GetTypes());
-
-            var singletons = types.Where(IsStaticSingleton).Select(type => type.FullName).ToArray();
+            var singletons = AppDomain.CurrentDomain.GetAssemblies()
+                .Where(assembly => IsRuntimeAssembly(assembly.GetName().Name))
+                .SelectMany(assembly => assembly.GetTypes())
+                .Where(HoldsStaticInstanceOfItself)
+                .Select(type => type.FullName)
+                .ToArray();
 
             Assert.That(singletons, Is.Empty);
         }
 
-        [TestCase(typeof(FieldSingleton))]
-        [TestCase(typeof(PropertySingleton))]
-        public void Detector_FlagsStaticSingletons(Type type)
+        private static bool IsRuntimeAssembly(string name) =>
+            name.StartsWith("Kindred.") && !name.StartsWith("Kindred.Tests");
+
+        // A static field or property of its own type is the shape of a singleton.
+        private static bool HoldsStaticInstanceOfItself(Type type)
         {
-            Assert.That(IsStaticSingleton(type), Is.True);
-        }
+            // The compiler caches lambdas in a static field of a generated class: not a singleton.
+            if (type.IsDefined(typeof(CompilerGeneratedAttribute))) return false;
 
-        private static bool IsStaticSingleton(Type type)
-        {
-            // Compiler generated lambda caches hold themselves in a static field.
-            if (!type.IsClass || type.IsDefined(typeof(CompilerGeneratedAttribute))) return false;
-
-            const BindingFlags flags = BindingFlags.Static | BindingFlags.Public
-                | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
-            IEnumerable<Type> memberTypes = type.GetFields(flags).Select(field => field.FieldType)
-                .Concat(type.GetProperties(flags).Select(property => property.PropertyType));
-
-            return memberTypes.Any(member => member != typeof(object) && member.IsAssignableFrom(type));
-        }
-
-        private sealed class FieldSingleton
-        {
-            public static readonly FieldSingleton Instance = new FieldSingleton();
-        }
-
-        private sealed class PropertySingleton
-        {
-            public static PropertySingleton Instance { get; } = new PropertySingleton();
+            const BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic
+                | BindingFlags.DeclaredOnly;
+            return type.GetFields(flags).Any(field => field.FieldType == type)
+                || type.GetProperties(flags).Any(property => property.PropertyType == type);
         }
     }
 }

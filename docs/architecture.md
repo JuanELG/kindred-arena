@@ -38,7 +38,7 @@ kindred-arena/
     Kindred.Simulation.Tests/  # Golden battles with a fixed seed
   unity-client/
     Assets/_Project/           # One assembly definition per folder
-      Core/                    # Shared primitives: service lifetime, events
+      Core/                    # Shared primitives (empty until a story needs one)
       Api/                     # IGameApi, HttpGameApi, MockGameApi, DTOs
       Features/                # Collection, Team, Hatchery, Arena, Season
       Data/Creatures/          # CreatureDefinition (ScriptableObject) x12

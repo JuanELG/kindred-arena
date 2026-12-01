@@ -2,8 +2,6 @@
   "name": "Kindred.Tests.EditMode",
   "rootNamespace": "Kindred.Tests.EditMode",
   "references": [
-    "Kindred.Core",
-    "Kindred.App",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

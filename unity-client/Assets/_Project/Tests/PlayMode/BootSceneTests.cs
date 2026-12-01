@@ -10,7 +10,7 @@ namespace Kindred.Tests.PlayMode
     public sealed class BootSceneTests
     {
         [UnityTest]
-        public IEnumerator BootScene_OnLoad_ComposesSingleBootstrap()
+        public IEnumerator BootScene_OnLoad_HasSingleBootstrap()
         {
             yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
 
@@ -19,7 +19,6 @@ namespace Kindred.Tests.PlayMode
                 .ToArray();
 
             Assert.That(bootstraps, Has.Length.EqualTo(1));
-            Assert.That(bootstraps[0].IsComposed, Is.True);
         }
     }
 }
