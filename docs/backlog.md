@@ -18,7 +18,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - Small PR (under 300 lines) merged to `main`.
 - No new warnings; errors returned as `ProblemDetails` where it applies.
 - OpenAPI or README updated if a contract changed.
-- A one-line note in the session log: what was learned.
+- The session devlog entry (`docs/devlog/`) is added: what was done, why, what was learned.
 
 ## Board
 

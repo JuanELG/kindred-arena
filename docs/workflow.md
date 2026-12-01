@@ -17,7 +17,7 @@ Code always reaches `main` through a small PR (under 300 lines, with tests) that
 4. **Report what ran.** A PR that was not executed says so in its notes. A failing test is reported with its output, never skipped.
 5. **Review rounds.** When Juan asks for changes, leave a PR comment that says what changed since the last review and why.
 6. **Learning first on the .NET lane.** R tasks are taught, not delivered: the thread gives a short lesson (what it is, why it is used, how it fits Kindred) and a small example, Juan writes the code, and the thread reviews and explains the errors. Cloud-written server code (K stories) comes with the same kind of explanation in the PR notes.
-7. **Close every session with the devlog.** Add what was done and why, and the decisions taken, so the portfolio keeps its evidence.
+7. **Close every session with the devlog.** Add or update one entry in [`docs/devlog/`](devlog/README.md) in the same PR (copy `_template.md`): what was done, why, decisions, what was learned, what was deferred and the next step. It is the portfolio's evidence.
 8. **Docs move with the change.** README and `docs/` are updated in the same PR.
 9. **Free tier only.** Unity CI is postponed on purpose until Juan decides otherwise.
 
@@ -26,7 +26,7 @@ Code always reaches `main` through a small PR (under 300 lines, with tests) that
 2. The thread works on a branch in the cloud and opens a small PR.
 3. If Unity is needed, the thread starts a local session, Juan approves it, and Claude Code with Unity CLI does that part on the same branch.
 4. Juan reviews, asks for changes if needed, squash-merges.
-5. The thread updates the devlog and reports to the coordinator, who updates memory.
+5. The thread updates the [devlog](devlog/README.md) and reports to the coordinator, who updates memory.
 
 ## Tools on Juan's PC
 - Unity Hub + Unity 6.6 line (6000.6.x, currently 6000.6.11f1) with Android Build Support.
