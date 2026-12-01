@@ -5,14 +5,14 @@ Code always reaches `main` through a small PR (under 300 lines, with tests) that
 ## Roles
 | Role | Where | Does | Does not |
 | --- | --- | --- | --- |
-| **Coordinator** | Project chat (cloud) | Splits work into threads, keeps project memory and instructions, summarizes results for Juan | Write product code or open PRs |
+| **Coordinator** | Project chat (cloud) | Project management: keeps threads aligned with the plan and calendar, coordinates work between threads, splits work into threads, keeps project memory and instructions, sets reminders (for example the Monday .NET review), summarizes results for Juan | Write product code or open PRs |
 | **Thread** | Cloud, one per goal | Deep work: server, simulator, docs, PRs, reviews. Works while Juan is away | Anything that needs Unity, Docker or .NET installed |
-| **Juan** | His PC and GitHub | Approves each session, writes the code of the R learning tasks, reviews and squash-merges every PR, runs the PR test steps | |
-| **Unity CLI + local Claude Code session** | Juan's PC (Remote Control) | Only what needs Unity: create or open the project, EditMode/PlayMode tests, read the console, end-to-end checks | Long unattended work: it runs only while the PC is on |
+| **Juan** | His PC and GitHub | Approves each session and each local-session permission, writes the code of the R learning tasks, reviews and squash-merges every PR, runs the PR test steps | Open local sessions or relay requests by hand (threads do it) |
+| **Unity CLI + local Claude Code session** | Juan's PC (Remote Control), started by the thread that needs it | Only what needs Unity: create or open the project, EditMode/PlayMode tests, read the console, end-to-end checks | Long unattended work: it runs only while the PC is on |
 
 ## Rules
 1. **Cloud first.** If a story can be built and reviewed without Unity, a thread does it in the cloud and Juan verifies it with the PR's test steps.
-2. **Local only when needed.** Each local session has one purpose (for example "create the Unity project for K-01") and Juan approves it first. Say before starting any long build.
+2. **Local only when needed.** A thread that needs Unity starts the Remote Control session itself, with one purpose (for example "create the Unity project for K-01") and the exact instructions. Juan only approves the permission prompt; he does not open sessions or relay requests. Say before starting any long build. If Juan prefers the manual route for a task, the thread lists what to ask the local session instead.
 3. **Everything goes through a PR**, including what a local session produces. Branch per story (`feat/k-01-...`), never push to `main`.
 4. **Report what ran.** A PR that was not executed says so in its notes. A failing test is reported with its output, never skipped.
 5. **Review rounds.** When Juan asks for changes, leave a PR comment that says what changed since the last review and why.
@@ -24,7 +24,7 @@ Code always reaches `main` through a small PR (under 300 lines, with tests) that
 ## Typical cycle
 1. Coordinator turns Juan's request into a thread (or sends it to an existing one).
 2. The thread works on a branch in the cloud and opens a small PR.
-3. If Unity is needed, the thread asks for a local session; Juan approves it; Claude Code and Unity CLI do that part on the same branch.
+3. If Unity is needed, the thread starts a local session, Juan approves it, and Claude Code with Unity CLI does that part on the same branch.
 4. Juan reviews, asks for changes if needed, squash-merges.
 5. The thread updates the devlog and reports to the coordinator, who updates memory.
 
