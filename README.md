@@ -1,7 +1,7 @@
 # kindred-arena
 Monster-collector mobile game with server-authoritative async PvP. Unity client + ASP.NET Core (.NET 10) + PostgreSQL, deterministic battle simulation.
 
-> Work in progress: MVP target is 12 Jan 2027. See `docs/` for architecture and backlog.
+> Work in progress: MVP target is 26 Jan 2027. See `docs/` for architecture and backlog.
 
 ## Repository layout
 

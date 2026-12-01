@@ -1,15 +1,15 @@
 # MVP backlog
 
-The MVP is 16 stories spread over 8 Tuesday sessions of 3 to 4 hours, closing on 2027-01-12.
+The MVP is 16 stories closing on 2027-01-26. Work runs in two lanes: **Unity** on Tuesdays (3 to 4 hours) and **server** on Monday, Wednesday, Thursday and Friday (2 hours a day). The server lane is also how the .NET learning path is followed: the `/server` of Kindred Arena is the learning project, there is no separate reservations API before the MVP (see [Learning path](#learning-path-r-tasks-and-k-stories)).
 
 ## How it is used
-Each Tuesday takes the stories of that row, closes them against their DoD and updates the status. If a story does not fit, it is split in two; it is never carried over half done.
+Each window of the board takes its stories, closes them against their DoD and updates the status. If a story does not fit, it is split in two; it is never carried over half done.
 
 Story format: *As a [player or operator], I want [action] so that [benefit].* Acceptance criteria use Given / When / Then and each one becomes a test.
 
 **Definition of Ready (before starting)**
 - The story has verifiable acceptance criteria.
-- It fits in one Tuesday (4 hours or less); if not, it is split.
+- It fits in one window (one Tuesday, or one server week); if not, it is split.
 - Its dependencies are Done.
 - It is clear which endpoint or screen it touches.
 
@@ -18,34 +18,53 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - Small PR (under 300 lines) merged to `main`.
 - No new warnings; errors returned as `ProblemDetails` where it applies.
 - OpenAPI or README updated if a contract changed.
-- A one-line note in the Tuesday log: what was learned.
+- A one-line note in the session log: what was learned.
 
 ## Board
 
-| Tuesday | ID | Story | Epic | Hours |
-| --- | --- | --- | --- | --- |
-| 24 Nov | K-01 | Unity base project and structure | Client | 2 |
-| 24 Nov | K-02 | Creature catalog and local Collection | Client | 1 |
-| 24 Nov | K-03 | Battle player from a JSON log | Client | 1 |
-| 1 Dec | K-04 | MVP OpenAPI contract | Contract | 1.5 |
-| 1 Dec | K-05 | IGameApi with mock and HTTP client | Client | 2 |
-| 8 Dec | K-06 | Deterministic simulator with golden tests | Battle | 2.5 |
-| 8 Dec | K-07 | Data model and migrations | Data | 1.5 |
-| 15 Dec | K-08 | Device login with JWT | Backend | 1 |
-| 15 Dec | K-09 | Player profile and team | Backend | 1 |
-| 15 Dec | K-10 | Battles with Elo and season leaderboard | Backend | 2 |
-| 22 Dec | K-11 | Idempotent egg shop | Economy | 3.5 |
-| 29 Dec | K-12 | Level up and idle gold | Economy | 1.5 |
-| 29 Dec | K-13 | End-to-end Unity integration | Client | 2 |
-| 5 Jan | K-14 | Versioned remote config | Live ops | 2 |
-| 5 Jan | K-15 | Deploy, CI/CD and load test | DevOps | 2 |
-| 12 Jan | K-16 | README, video and case study | Portfolio | 3.5 |
+Dates are the week or Tuesday in which the story closes. Route weeks 4 and 5 fall on Christmas and New Year, so expect less than 2 h on some days.
 
-15 December is the heaviest Tuesday: if it slips, K-10 moves to the 22nd and K-11 is split into purchase and egg opening.
+| Window | ID | Story | Epic | Hours | Lane |
+| --- | --- | --- | --- | --- | --- |
+| Tue 1 Dec | K-01 | Unity base project and structure | Client | 2 | Unity |
+| Tue 1 Dec | K-02 | Creature catalog and local Collection | Client | 1 | Unity |
+| Tue 8 Dec | K-03 | Battle player from a JSON log | Client | 1 | Unity |
+| Tue 15 Dec | K-05 | IGameApi with mock and HTTP client | Client | 2 | Unity |
+| Tue 22 and 29 Dec | K-06 | Deterministic simulator with golden tests | Battle | 2.5 | Tuesday (pure C#) |
+| Tue 19 Jan | K-13 | End-to-end Unity integration | Client | 2 | Unity |
+| Route weeks 1-2 (30 Nov to 11 Dec) | K-04 | MVP OpenAPI contract | Contract | 1.5 | Server |
+| Route week 3 (14 to 18 Dec) | K-07 | Data model and migrations | Data | 1.5 | Server |
+| Route week 4 (21 to 25 Dec) | K-08 | Device login with JWT | Backend | 1 | Server |
+| Route week 5 (28 Dec to 1 Jan) | K-09 | Player profile and team | Backend | 1 | Server |
+| Route week 6 (4 to 8 Jan) | K-10 | Battles with Elo and season leaderboard | Backend | 2 | Server |
+| Route week 7 (11 to 15 Jan) | K-11 | Idempotent egg shop | Economy | 3.5 | Server |
+| Route week 7 (11 to 15 Jan) | K-12 | Level up and idle gold | Economy | 1.5 | Server |
+| Route week 8 (18 to 22 Jan) | K-14 | Versioned remote config | Live ops | 2 | Server |
+| Route week 8 (18 to 22 Jan) | K-15 | Deploy, CI/CD and load test | DevOps | 2 | Server |
+| Tue 26 Jan | K-16 | README, video and case study | Portfolio | 3.5 | Portfolio |
+
+K-06 is Tuesday work because it has no R task: it is pure C# in `shared/`. It must be Done before K-10 (week 6) starts. Tuesdays 5 Jan and 12 Jan have no Unity story: they are slack and review days. If the server lane slips a week, that slack absorbs it without moving the 26 Jan close.
+
+## Learning path: R tasks and K stories
+
+The .NET learning path (R tasks, in `plan-v2.md` of the project workspace) is built on this repo. Each R task lands in the same PR flow as a K story, so one piece of work serves both:
+
+| Route week | R tasks | K story it feeds |
+| --- | --- | --- |
+| 1 | R-01 SDK, IDE, Git, Docker; R-02 Minimal API with DI, config, logging and `/health` | K-04 |
+| 2 | R-03 in-memory creature CRUD with Swagger; R-04 xUnit tests and README | K-04, K-05 |
+| 3 | R-05 SQL basics in PostgreSQL; R-06 EF Core 10 migration and seed of 12 creatures | K-07 |
+| 4 | R-07 device JWT; R-08 refresh tokens with rotation | K-08 |
+| 5 | R-09 `ProblemDetails` and stable error codes; R-10 profile and team | K-09 |
+| 6 | R-11 transactions and Elo in `POST /battles` | K-10 |
+| 7 | R-12 idempotency keys and optimistic concurrency | K-11 |
+| 8 | R-13 GitHub Actions CI and free-tier deploy | K-15 |
+
+K-06 (simulator) has no R task: it is plain C# on `netstandard2.1`, built on the Tuesdays of 22 and 29 Dec. K-12 and K-14 are done in the same weeks as their neighbours without a dedicated R task. After the MVP, a second project outside games (a web or business app, for example reservations and payments with a React front) reuses the same base: JWT, EF Core, Postgres, Docker, CI and tests.
 
 ## Stories and acceptance criteria
 
-### 24 Nov: client base
+### Tue 1 and 8 Dec: client base
 
 **K-01 Unity base project.** As a developer, I want a clear structure so every feature grows without coupling.
 - [ ] Given the repo, when I open `unity-client/`, then `Assets/_Project/` exists with `Core`, `Api`, `Features`, `Data` and `Tests`, each with its assembly definition.
@@ -60,7 +79,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - [ ] Given a sample JSON log, when I load it in Arena, then each event (`attack`, `damage`, `faint`, `end`) plays in order.
 - [ ] Given a log with an unknown event, when it plays, then it is ignored with a warning and nothing breaks.
 
-### 1 Dec: contract and client
+### Contract and client
 
 **K-04 OpenAPI contract.** As a developer, I want the contract defined before the code so client and server do not diverge.
 - [ ] `docs/openapi.yaml` exists with the 13 MVP endpoints, their requests, responses and errors.
@@ -71,7 +90,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - [ ] Given `HttpGameApi`, when the network fails, then it retries with backoff and then shows an error, without freezing the UI.
 - [ ] Calls are `async` and accept a `CancellationToken`.
 
-### 8 Dec: battle and data
+### Battle and data
 
 **K-06 Deterministic simulator.** As a player, I want fair, reproducible battles.
 - [ ] Given the same teams and seed, when I simulate twice, then the log is byte-for-byte identical.
@@ -82,7 +101,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - [ ] The entities in the design have their EF Core migration and apply on an empty Postgres with Docker Compose.
 - [ ] The 12 creatures are seeded by migration.
 
-### 15 Dec: core API (on the .NET project base)
+### Core API
 
 **K-08 Device login.** As a player, I want to get in without signing up.
 - [ ] Given a new device id, when I call `POST /auth/device`, then the player is created with starting gold and I receive access and refresh tokens.
@@ -97,7 +116,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - [ ] `GET /battles/{id}` returns the same log as the original battle.
 - [ ] `GET /leaderboards/season/current` returns the top 100 and my position.
 
-### 22 Dec: shop
+### Shop
 
 **K-11 Idempotent egg shop.** As a player, I want to open eggs without fear of being charged twice.
 - [ ] Given enough gold, when I buy, then gold is deducted and I get a creature from the server drop table.
@@ -105,7 +124,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - [ ] Given insufficient gold, when I buy, then I get 409 `insufficient_gold` and nothing changes.
 - [ ] Given a duplicate creature, then it converts into gold.
 
-### 29 Dec: progress and integration
+### Progress and integration
 
 **K-12 Level up and idle.** As a player, I want to improve my creatures and collect what they generated without playing.
 - [ ] Leveling up costs `50 x current level` in one transaction.
@@ -115,7 +134,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - [ ] With `HttpGameApi` against local Docker the loop completes: login, idle, egg, team, battle and ranking.
 - [ ] A PlayMode test walks that loop against the mock.
 
-### 5 Jan: live ops and production
+### Live ops and production
 
 **K-14 Remote config.** As an operator, I want to change prices and events without shipping another version.
 - [ ] Given I activate a new config version, when the client calls `GET /config`, then it receives the new values and the server charges with them.
@@ -127,7 +146,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 - [ ] `/health` returns 200 in production.
 - [ ] A k6 read test records its p95 in the README.
 
-### 12 Jan: portfolio
+### Portfolio
 
 **K-16 README, video and case study.** As a candidate, I want to show the project in 2 minutes.
 - [ ] README with architecture diagram, how to run it and a link to the ADRs.
@@ -136,7 +155,7 @@ Story format: *As a [player or operator], I want [action] so that [benefit].* Ac
 
 ## Out of the MVP
 
-None of these enters before 12 January.
+None of these enters before 26 January.
 
 | ID | Story | Why later |
 | --- | --- | --- |
