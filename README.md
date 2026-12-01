@@ -9,14 +9,14 @@ Monster-collector mobile game with server-authoritative async PvP. Unity client 
 | --- | --- |
 | `server/` | ASP.NET Core API (Minimal APIs), Application/Domain/Infrastructure, tests |
 | `shared/` | `Kindred.Simulation` (netstandard2.1): deterministic battle simulator used by server and Unity |
-| `unity-client/` | Unity 6.6 (6000.6.10f1) project, URP mobile |
+| `unity-client/` | Unity 6.6 line (6000.6.x, currently 6000.6.11f1) project, URP mobile |
 | `docs/` | Architecture, ADRs, backlog |
 
 ## Prerequisites
 - .NET SDK 10.0.404 (pinned in `global.json`)
 - Docker Desktop (WSL 2 backend)
 - Git + Git LFS (`git lfs install`)
-- Unity 6.6 (6000.6.10f1) with Android Build Support
+- Unity 6.6 line (6000.6.x, currently 6000.6.11f1) with Android Build Support
 
 ## Local database
 ```bash

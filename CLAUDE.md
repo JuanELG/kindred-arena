@@ -10,10 +10,11 @@ Read first: `docs/architecture.md` (ADRs), `docs/backlog.md` (stories K-01..K-16
 ## Layout
 - `server/`: ASP.NET Core API (Minimal APIs). `Api -> Application -> Domain`; `Infrastructure` implements `Application` interfaces.
 - `shared/Kindred.Simulation/`: `netstandard2.1`, no `System.Random`, no `float`, no clock. Own PRNG, integers only. Golden tests with fixed seeds.
-- `unity-client/`: Unity 6.6 (6000.6.10f1), URP mobile, IL2CPP/ARM64. Code under `Assets/_Project/`.
+- `unity-client/`: Unity 6.6 line (6000.6.x, currently 6000.6.11f1), URP mobile, IL2CPP/ARM64. Code under `Assets/_Project/`.
 - `docs/`: architecture, ADRs, backlog.
 
 ## Conventions
+- Unity: stay inside the 6.6 line (`6000.6.x`). Patch updates (for example 10f1 to 11f1) are fine and are done in a PR that updates `ProjectSettings/ProjectVersion.txt` and these docs; never move to another minor (6.3, 6.7...).
 - .NET SDK is pinned by `global.json` (10.0.404). Do not bump it without a PR that says why.
 - No static singletons. Compose dependencies in a `Bootstrap` (Unity) or DI (server).
 - Unity features depend on `IGameApi`, never on `UnityWebRequest` directly. Calls are `async` and take a `CancellationToken`.
