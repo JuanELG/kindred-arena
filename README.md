@@ -18,6 +18,13 @@ Monster-collector mobile game with server-authoritative async PvP. Unity client 
 - Git + Git LFS (`git lfs install`)
 - Unity 6.6 line (6000.6.x, currently 6000.6.11f1) with Android Build Support
 
+## Unity project
+Company `JuanELG`, Android package `com.juanelg.kindredarena`. Open `unity-client/` with the Unity Hub and run the tests from Test Runner (EditMode and PlayMode), or from the repo root with the Unity CLI:
+```bash
+unity test unity-client --mode EditMode
+unity test unity-client --mode PlayMode
+```
+
 ## Local database
 ```bash
 cp .env.example .env      # PowerShell: Copy-Item .env.example .env

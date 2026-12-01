@@ -1,0 +1,5 @@
+{
+  "name": "Kindred.Api",
+  "rootNamespace": "Kindred.Api",
+  "references": ["Kindred.Core"]
+}
