@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using NUnit.Framework;
+using UnityEngine.Assemblies;
 
 namespace Kindred.Tests.EditMode
 {
@@ -12,7 +13,7 @@ namespace Kindred.Tests.EditMode
         [Test]
         public void RuntimeAssemblies_HaveNoStaticSingletons()
         {
-            var singletons = AppDomain.CurrentDomain.GetAssemblies()
+            var singletons = CurrentAssemblies.GetLoadedAssemblies()
                 .Where(assembly => IsRuntimeAssembly(assembly.GetName().Name))
                 .SelectMany(assembly => assembly.GetTypes())
                 .Where(HoldsStaticInstanceOfItself)
