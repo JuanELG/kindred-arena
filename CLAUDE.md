@@ -21,6 +21,7 @@ Read first: `docs/architecture.md` (ADRs), `docs/backlog.md` (stories K-01..K-16
 - Prefer ScriptableObjects for data, composition over inheritance, guard clauses.
 - Unity code: keep it simple and avoid over-engineering. Use common game patterns (composition root, ScriptableObject data, events, state machines, object pooling) and SOLID. Use the official Unity API (UnityEvent, Addressables, Input System, Test Framework, `Awaitable`) before writing our own. Short English comments only where they explain what a class does or why a method exists.
 - Keep README and `docs/` up to date in the same PR as the change.
+- Devlog: every session adds or updates one entry in `docs/devlog/` in the same PR (what, why, what was learned, deferred, next step). Use `docs/devlog/_template.md`.
 - Every acceptance criterion in `docs/backlog.md` becomes a test (Arrange-Act-Assert). Unity: EditMode and PlayMode. Server: xUnit.
 - Never commit secrets. `.env` is local only (`.env.example` is the template).
 - Binary art and audio go through Git LFS (see `.gitattributes`).
