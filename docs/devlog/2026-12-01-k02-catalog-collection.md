@@ -2,7 +2,7 @@
 
 **Lane:** Unity
 **Stories / tasks:** K-02
-**PRs:** pending
+**PRs:** #10
 
 ## What was done
 - `CreatureDefinition` and `CreatureCatalog` ScriptableObjects in `Kindred.Data`; 12 creatures across 4 elements and 4 rarities.
