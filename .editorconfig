@@ -14,3 +14,7 @@ indent_size = 2
 [*.cs]
 csharp_style_namespace_declarations = file_scoped:warning
 dotnet_sort_system_directives_first = true
+
+# Unity compiles C# 9: file-scoped namespaces are not available there.
+[unity-client/**.cs]
+csharp_style_namespace_declarations = block_scoped:warning

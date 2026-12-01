@@ -37,11 +37,13 @@ kindred-arena/
     Kindred.Simulation/        # netstandard2.1: battle simulator + log DTOs
     Kindred.Simulation.Tests/  # Golden battles with a fixed seed
   unity-client/
-    Assets/_Project/
-      Scripts/Core/            # Bootstrap, composition, events
-      Scripts/Api/             # IGameApi, HttpGameApi, MockGameApi, DTOs
-      Scripts/Features/        # Collection, Team, Hatchery, Arena, Season
+    Assets/_Project/           # One assembly definition per folder
+      Core/                    # Shared primitives: service lifetime, events
+      Api/                     # IGameApi, HttpGameApi, MockGameApi, DTOs
+      Features/                # Collection, Team, Hatchery, Arena, Season
       Data/Creatures/          # CreatureDefinition (ScriptableObject) x12
+      App/                     # Bootstrap: composition root, references all of the above
+      Scenes/                  # Boot scene
       Tests/EditMode/ and Tests/PlayMode/
   docs/                        # Architecture, ADRs, backlog
   docker-compose.yml           # Local development database (API added later)
