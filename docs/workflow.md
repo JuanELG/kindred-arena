@@ -15,7 +15,7 @@ The project uses a mixed flow. Code always reaches `main` through a small PR tha
 4. **Report what ran.** A PR that was not executed says so in its notes.
 
 ## Tools on Juan's PC
-- Unity Hub + Unity 6.6 (6000.6.10f1) with Android Build Support.
+- Unity Hub + Unity 6.6 line (6000.6.x, currently 6000.6.11f1) with Android Build Support.
 - Unity CLI (`unity`), plus the official Unity plugin for Claude Code once the Unity project exists:
   `unity pipeline install` and `unity mcp configure claude` inside `unity-client/`, then
   `/plugin marketplace add Unity-Technologies/unity-agent-plugin` and `/plugin install unity@unity-agent-plugin`.
