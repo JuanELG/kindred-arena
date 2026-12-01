@@ -1,18 +1,32 @@
-# Workflow: cloud and local
+# Workflow: who does what
 
-The project uses a mixed flow. Code always reaches `main` through a small PR that Juan reviews and squash-merges.
+Code always reaches `main` through a small PR (under 300 lines, with tests) that Juan reviews and squash-merges.
 
-| Where | Who | Good for | Not for |
+## Roles
+| Role | Where | Does | Does not |
 | --- | --- | --- | --- |
-| Cloud (project thread) | Claude, with GitHub access | Server, simulator, docs, CI, PRs, reviews. Works while Juan is away | Anything that needs Unity, Docker or .NET installed |
-| Local session (Remote Control, or Claude Code on Juan's PC) | Claude Code, with Juan's tools | Creating the Unity project, EditMode/PlayMode tests, reading the Unity console, running the API against Docker | Long unattended work: it only runs while the PC is on |
-| Juan | Decides and verifies | Approves each local session, runs the PR test steps, merges | |
+| **Coordinator** | Project chat (cloud) | Project management: keeps threads aligned with the plan and calendar, coordinates work between threads, splits work into threads, keeps project memory and instructions, sets reminders (for example the Monday .NET review), summarizes results for Juan | Write product code or open PRs |
+| **Thread** | Cloud, one per goal | Deep work: server, simulator, docs, PRs, reviews. Works while Juan is away | Anything that needs Unity, Docker or .NET installed |
+| **Juan** | His PC and GitHub | Approves each session and each local-session permission, writes the code of the R learning tasks, reviews and squash-merges every PR, runs the PR test steps | Open local sessions or relay requests by hand (threads do it) |
+| **Unity CLI + local Claude Code session** | Juan's PC (Remote Control), started by the thread that needs it | Only what needs Unity: create or open the project, EditMode/PlayMode tests, read the console, end-to-end checks | Long unattended work: it runs only while the PC is on |
 
 ## Rules
-1. **Cloud first.** If a story can be built and reviewed without Unity, it is done in the cloud and verified by Juan with the PR's test steps.
-2. **Local only when needed.** Each local session is requested for one purpose (for example "create the Unity project for K-01") and approved by Juan first.
-3. **Everything goes through a PR**, including what a local session produces: it works on a branch and never pushes to `main`.
-4. **Report what ran.** A PR that was not executed says so in its notes.
+1. **Cloud first.** If a story can be built and reviewed without Unity, a thread does it in the cloud and Juan verifies it with the PR's test steps.
+2. **Local only when needed.** A thread that needs Unity starts the Remote Control session itself, with one purpose (for example "create the Unity project for K-01") and the exact instructions. Juan only approves the permission prompt; he does not open sessions or relay requests. Say before starting any long build. If Juan prefers the manual route for a task, the thread lists what to ask the local session instead.
+3. **Everything goes through a PR**, including what a local session produces. Branch per story (`feat/k-01-...`), never push to `main`.
+4. **Report what ran.** A PR that was not executed says so in its notes. A failing test is reported with its output, never skipped.
+5. **Review rounds.** When Juan asks for changes, leave a PR comment that says what changed since the last review and why.
+6. **Learning first on the .NET lane.** R tasks are taught, not delivered: the thread gives a short lesson (what it is, why it is used, how it fits Kindred) and a small example, Juan writes the code, and the thread reviews and explains the errors. Cloud-written server code (K stories) comes with the same kind of explanation in the PR notes.
+7. **Close every session with the devlog.** Add what was done and why, and the decisions taken, so the portfolio keeps its evidence.
+8. **Docs move with the change.** README and `docs/` are updated in the same PR.
+9. **Free tier only.** Unity CI is postponed on purpose until Juan decides otherwise.
+
+## Typical cycle
+1. Coordinator turns Juan's request into a thread (or sends it to an existing one).
+2. The thread works on a branch in the cloud and opens a small PR.
+3. If Unity is needed, the thread starts a local session, Juan approves it, and Claude Code with Unity CLI does that part on the same branch.
+4. Juan reviews, asks for changes if needed, squash-merges.
+5. The thread updates the devlog and reports to the coordinator, who updates memory.
 
 ## Tools on Juan's PC
 - Unity Hub + Unity 6.6 line (6000.6.x, currently 6000.6.11f1) with Android Build Support.
