@@ -21,6 +21,11 @@ The project uses a mixed flow. Code always reaches `main` through a small PR tha
   `/plugin marketplace add Unity-Technologies/unity-agent-plugin` and `/plugin install unity@unity-agent-plugin`.
 - Docker Desktop (WSL 2), .NET SDK 10.0.404, Git + Git LFS.
 
+## Lanes
+- **Tuesday (3 to 4 h):** Unity lane and review of the week's server PRs.
+- **Monday, Wednesday, Thursday, Friday (2 h):** server lane. This is also the .NET learning path: R tasks and K stories share the same branches and PRs (see `docs/backlog.md`).
+- No weekends.
+
 ## Which story uses which
 | Stories | Where |
 | --- | --- |

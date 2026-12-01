@@ -104,12 +104,17 @@ Each ADR answers an interview question: what we chose, why, and what it costs. S
 ### ADR-009: container deploy on a free tier (proposed)
 - **Context:** zero cost and something that can be shown live.
 - **Proposed decision:** Docker image built in GitHub Actions, deployed to a PaaS free tier with free managed PostgreSQL.
-- **Pending:** pick the provider on 5 January, because free tiers change often; check which one is still valid that day.
+- **Pending:** pick the provider in route week 8 (18 January), because free tiers change often; check which one is still valid that day.
 
 ### ADR-010: async PvP in the MVP
 - **Context:** real time (netcode, rooms, latency) multiplies scope.
 - **Decision:** the player fights another player's saved team, chosen by nearby rating.
 - **Consequences:** no dedicated game servers. Real-time battles with SignalR remain phase 2.
+
+### ADR-011: the server is also the .NET learning project
+- **Context:** the author is learning .NET while building the portfolio, and two unrelated projects would split the limited weekly hours.
+- **Decision:** `server/` is the learning project. Each learning task (R-01..R-13) ends in a small PR that also closes part of a K story (mapping in `docs/backlog.md`). A second, non-game project (web or business) is built after K-16 and reuses JWT, EF Core, Docker, CI and test setup.
+- **Consequences:** server stories advance on weekdays and Unity on Tuesdays. Code quality gates (small PRs, xUnit tests) apply to learning work as well. The simulator (K-06) is outside the learning path.
 
 ## Quality attributes
 
