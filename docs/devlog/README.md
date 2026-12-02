@@ -16,4 +16,5 @@ Copy [`_template.md`](_template.md).
 | Date | Entry | Stories |
 | --- | --- | --- |
 | 2026-12-01 | [Kickoff day: plan, calendar and Unity base](2026-12-01-kickoff.md) | K-01 |
+| 2026-12-01 | [Creature catalog and local Collection](2026-12-01-k02-catalog-collection.md) | K-02 |
 | 2026-12-02 | [Art direction brought into the repo](2026-12-02-art-direction.md) | A-01 to A-04 |

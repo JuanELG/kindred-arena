@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b525534fe07adb84f93ac5de1ebc168e, type: 3}
+  m_Name: CreatureCatalog
+  m_EditorClassIdentifier: Kindred.Data::Kindred.Data.CreatureCatalog
+  creatures:
+  - {fileID: 11400000, guid: 572221158ddccfa4f8902c472b50ef49, type: 2}
+  - {fileID: 11400000, guid: a6c40594b047cb04ba151521372f8da4, type: 2}
+  - {fileID: 11400000, guid: fa9008251f97d2a4094b6cf9481fdaa7, type: 2}
+  - {fileID: 11400000, guid: a4fe2433d89e6b5439639ff4cc8e0f3c, type: 2}
+  - {fileID: 11400000, guid: 55065b75ed0ee2a46b2e40fb2f992114, type: 2}
+  - {fileID: 11400000, guid: fde826e313b4da34cbdd8f1c0945fa59, type: 2}
+  - {fileID: 11400000, guid: ad918bc41b244e142afa845623619451, type: 2}
+  - {fileID: 11400000, guid: 0dd5048c9b0cd6f4794dbaccf2c0e076, type: 2}
+  - {fileID: 11400000, guid: 312f2cee155b91c46af065036b985981, type: 2}
+  - {fileID: 11400000, guid: a4bae334673e0c64cb2d686c854108c2, type: 2}
+  - {fileID: 11400000, guid: d4f19c6bade8a0247bfba8a1ce1c9974, type: 2}
+  - {fileID: 11400000, guid: 91234e235e12e6045876e2cd585e2fda, type: 2}

@@ -31,6 +31,8 @@ namespace Kindred.Tests.EditMode
         {
             // The compiler caches lambdas in a static field of a generated class: not a singleton.
             if (type.IsDefined(typeof(CompilerGeneratedAttribute))) return false;
+            // Enum members are static fields of the enum type: not a singleton either.
+            if (type.IsEnum) return false;
 
             const BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic
                 | BindingFlags.DeclaredOnly;
