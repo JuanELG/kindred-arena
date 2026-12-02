@@ -40,6 +40,12 @@ Code always reaches `main` through a small PR (under 300 lines, with tests) that
 - **Monday, Wednesday, Thursday, Friday (2 h):** server lane. This is also the .NET learning path: R tasks and K stories share the same branches and PRs (see `docs/backlog.md`).
 - No weekends.
 
+## Art sessions
+- Rules and prompts are in [art-direction.md](art-direction.md); tasks A-01 to A-04 are in the backlog.
+- **Scenario (creatures):** the thread drives the browser on Juan's PC; Juan approves the access and signs in himself. Free credits only.
+- **Unity AI (fallback and scenery):** the thread starts a local Claude Code session through Remote Control, Juan approves it. Used when Scenario credits run out, or for backgrounds and scenes.
+- Art sessions fit on Tuesdays after the Unity story; they never displace a K story.
+
 ## Which story uses which
 | Stories | Where |
 | --- | --- |
@@ -51,3 +57,5 @@ Code always reaches `main` through a small PR (under 300 lines, with tests) that
 | K-08 to K-12 Backend | Cloud (tests run in CI) |
 | K-13 End-to-end integration | Local |
 | K-14, K-15, K-16 Config, deploy, portfolio | Cloud |
+| A-01 Creatures | Browser on Juan's PC (Scenario) |
+| A-02, A-03, A-04 Unity AI art and import | Local (Unity) |

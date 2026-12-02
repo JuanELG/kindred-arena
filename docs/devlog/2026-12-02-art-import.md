@@ -2,7 +2,7 @@
 
 **Lane:** Unity
 **Stories / tasks:** A-04
-**PRs:** pending
+**PRs:** #12
 
 ## What was done
 - Imported 11 creature concept images to `Assets/_Project/Art/Creatures/` using the art-bible names (`crt_<element>_<name>.jpg`). They are **draft concept art, not final**.
