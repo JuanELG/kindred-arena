@@ -153,6 +153,22 @@ K-06 (simulator) has no R task: it is plain C# on `netstandard2.1`, built on the
 - [ ] 90-second video of the full loop with the API in production.
 - [ ] 3 CV bullets and a LinkedIn post.
 
+## Art tasks (A-01 to A-04)
+
+Art runs beside the MVP, never instead of a K story. It lives in `docs/art-direction.md` (style, prompts, tools). Art sessions happen on Tuesdays after that day's Unity story, and use the slack Tuesdays (5 and 12 Jan) first. Free tier only. Every session needs Juan's approval; he opens the browser or local session permission from the thread.
+
+| ID | Task | Tool | Needs |
+| --- | --- | --- | --- |
+| A-01 | Generate and polish the 12 creatures (to generate: Ascuo, Marejo, Musgor; redo Pirofex; polish Brasito, Hidrel) | Scenario in the browser | Juan signs in; free credits available |
+| A-02 | Same creatures, matched to the Scenario look, when its credits run out | Unity AI generators via a local Claude Code session | Remote Control approval; free tier in 6000.6.x confirmed |
+| A-03 | Backgrounds and arena scenes (Home, Arena, Incubator) | Unity AI generators via a local Claude Code session | Remote Control approval |
+| A-04 | Import approved art: PSB or PNG, portraits, atlas and Addressables group from the asset manifest | Unity | Approved A-01 to A-03 assets |
+
+- [ ] A-01: Given a creature prompt from `docs/art-direction.md`, when it is generated, then it passes the approval checklist or is regenerated.
+- [ ] A-01: Given an approved image, when it is saved, then it has the manifest file name (`crt_<element>_<name>`) and a 256 px portrait.
+- [ ] A-02: Given the Scenario reference images, when a Unity AI result is judged, then it is accepted only if it keeps the style rules (no chibi, four legs, no Pokemon look).
+- [ ] A-04: Given an approved portrait, when I open Collection, then the card shows it instead of text only.
+
 ## Out of the MVP
 
 None of these enters before 26 January.
@@ -163,4 +179,4 @@ None of these enters before 26 January.
 | K-18 | Admin panel in Blazor | Phase 2: edits config and shows KPIs on the same API |
 | K-19 | Link account with email or Google | Needed for real production, not for the portfolio |
 | K-20 | KPI dashboard (retention, gold in circulation, win rate) | Depends on having traffic and the panel |
-| K-21 | Art direction and juice on the screens | Gameplay and visual life are picked up after the MVP |
+| K-21 | Juice and visual life on the screens (art direction itself is in `docs/art-direction.md`; assets are the A tasks) | Gameplay and visual life are picked up after the MVP |
