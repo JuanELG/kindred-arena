@@ -35,6 +35,15 @@ Code always reaches `main` through a small PR (under 300 lines, with tests) that
   `/plugin marketplace add Unity-Technologies/unity-agent-plugin` and `/plugin install unity@unity-agent-plugin`.
 - Docker Desktop (WSL 2), .NET SDK 10.0.404, Git + Git LFS.
 
+## Unity CLI 1.0 in local sessions
+Use `unity` instead of raw Editor flags (CLI 1.0 keeps commands, flags and output stable across 1.x). Find commands with `unity commands --grep <term>`, and use `--format json` when a script reads the output.
+- **Before a session:** `unity --version`, `unity self-update --check --format json`, `unity doctor`. Install with `winget install Unity.CLI`.
+- **Editor and Android module:** `unity install 6000.6.11f1 -m android --yes --accept-eula`, then `unity editors --installed --format json`.
+- **Tests:** `unity test unity-client --mode EditMode --output <reports>/edit.xml --timeout 600` (same with `PlayMode`). Exit `0` pass, `8` tests failed (fix, do not retry), `6` no verdict (compile error, license, crash), `14` timeout. While iterating use `--filter` or `--rerun-failed`; run the full suite once on the final code. It refuses a project that is open in an Editor.
+- **Android build:** `unity build unity-client --target Android --android-export-type aab --output-path <out>`. Pass keystore data through `UNITY_ANDROID_KEYSTORE_PASSWORD` and `UNITY_ANDROID_KEY_ALIAS_PASSWORD`, never as literals.
+- **Live Editor:** `unity pipeline install --project-path unity-client` once, then `unity open --until-ready`, `unity status`, `unity command ...` and `unity recompile`. Compile errors put the Editor in Safe Mode; `unity status` lists them.
+- **Packages:** no top-level command; use the Pipeline `package add` through `unity command`.
+
 ## Lanes
 - **Tuesday (3 to 4 h):** Unity lane and review of the week's server PRs.
 - **Monday, Wednesday, Thursday, Friday (2 h):** server lane. This is also the .NET learning path: R tasks and K stories share the same branches and PRs (see `docs/backlog.md`).
