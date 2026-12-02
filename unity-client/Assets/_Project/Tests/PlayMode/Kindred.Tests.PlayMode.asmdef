@@ -3,6 +3,9 @@
   "rootNamespace": "Kindred.Tests.PlayMode",
   "references": [
     "Kindred.App",
+    "Kindred.Data",
+    "Kindred.Features",
+    "UnityEngine.UIElementsModule",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

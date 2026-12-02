@@ -119,6 +119,74 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &192469031
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 192469034}
+  - component: {fileID: 192469033}
+  - component: {fileID: 192469032}
+  m_Layer: 0
+  m_Name: CollectionUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &192469032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192469031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 628b6701880e0204481d4bbccbba83ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kindred.Features::Kindred.Features.Collection.CollectionScreen
+--- !u!114 &192469033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192469031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: cd3d750090d6f45498bad629a08bfea5, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &192469034
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192469031}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -461,6 +529,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fcd4a66af34be3438533c6a5b442dd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Kindred.App::Kindred.App.Bootstrap
+  catalog: {fileID: 11400000, guid: d02bd2930568c3743ac7c31205b76ebd, type: 2}
+  ownedCreatures:
+  - Definition: {fileID: 11400000, guid: 572221158ddccfa4f8902c472b50ef49, type: 2}
+    Level: 1
+  - Definition: {fileID: 11400000, guid: a4fe2433d89e6b5439639ff4cc8e0f3c, type: 2}
+    Level: 3
+  - Definition: {fileID: 11400000, guid: ad918bc41b244e142afa845623619451, type: 2}
+    Level: 5
+  - Definition: {fileID: 11400000, guid: a4bae334673e0c64cb2d686c854108c2, type: 2}
+    Level: 6
+  - Definition: {fileID: 11400000, guid: fde826e313b4da34cbdd8f1c0945fa59, type: 2}
+    Level: 8
+  collectionScreen: {fileID: 192469032}
 --- !u!4 &871835597
 Transform:
   m_ObjectHideFlags: 0
@@ -484,3 +565,4 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 871835597}
+  - {fileID: 192469034}
